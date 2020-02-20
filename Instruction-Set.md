@@ -25,9 +25,9 @@
 | J address | 001011 |||| address(26) | pc <- address << 2 |
 | JAL address | 001100 |||| address(26) | pc <- address << 2; r31 <- pc + 4 |
 | JALR rd, rs | 001101 | rd | rs | \* | \* | pc <- rs; rd <- pc + 4 |
+| SLT rd, rs, rt | 000111 | rd | rs | rt | \* | \* | rd[0] <- rs < rt |
 | SLTF rd, rs, rt | 010010 | rd | rs | rt | \* | \* | rd[0] <- rs < rt |
 | BNE rs, rt, offset | 101100 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs != rt |
-| BGE rs, rt, offset | 101101 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs >= rt |
 | BLE rs, rt, offset | 101110 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs <= rt |
 | BEQF rs, rt, offset | 011100 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs == rt |
 | BLTF rs, rt, offset | 011101 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs < rt |
