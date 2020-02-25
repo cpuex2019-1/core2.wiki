@@ -9,9 +9,9 @@
 | MUL rd, rs, rt | 000100 | rd | rs | rt | \* | rd <- rs * rt |
 | XOR rd, rs, rt | 000101 | rd | rs | rt | \* | rd <- rs XOR rt |
 | ADDI rd, rs, immediate | 001000 | rd | rs || immediate(16) | rd <- rs + immediate |
-| SLLI rd, rs, immediate | 001001 | rd | rs | \* | 00 immediate(5) | rd <- rs << immediate |
-| SRLI rd, rs, immediate | 001001 | rd | rs | \* | 01 immediate(5) | rd <- rs >> immediate |
-| SRAI rd, rs, immediate | 001001 | rd | rs | \* | 11 immediate(5) | rd <- rs >>> immediate |
+| SLLI rd, rs, immediate | 001001 | rd | rs | \* | ****00 immediate(5) | rd <- rs << immediate |
+| SRLI rd, rs, immediate | 001001 | rd | rs | \* | ****01 immediate(5) | rd <- rs >> immediate |
+| SRAI rd, rs, immediate | 001001 | rd | rs | \* | ****11 immediate(5) | rd <- rs >>> immediate |
 | ORI rd, rs, immediate | 001010 | rd | rs || immediate(16) | rd <- rs OR immediate |
 | FADD fd, fs, ft | 110010 | fd | fs | ft | \* | fd <- fs + ft |
 | FSUB fd, fs, ft | 110011 | fd | fs | ft | \* | fd <- fs - ft |
