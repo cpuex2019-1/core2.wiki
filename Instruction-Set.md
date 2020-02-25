@@ -1,9 +1,9 @@
 | Instruction | op(6) | (5) | (5) | (5) | (11)  | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LW rd, offset(base) | 000001 | rd | base || offset(16) | rd <- M[base + offset] |
-| SW rt, offset(base) | 000000 | rt | base || offset(16) | M[base + offset] <- rt |
-| LF rd, offset(base) | 100001 | rd | base || offset(16) | rd <- M[base + offset] |
-| SF rt, offset(base) | 010000 | rt | base || offset(16) | M[base + offset] <- rt |
+| LW rd, offset(rs) | 000001 | rd | base || offset(16) | rd <- M[rs + offset] |
+| SW rt, offset(rs) | 000000 | rt | base || offset(16) | M[rs + offset] <- rt |
+| LF fd, offset(rs) | 100001 | fd | base || offset(16) | fd <- M[rs + offset] |
+| SF ft, offset(rs) | 010000 | ft | base || offset(16) | M[rs + offset] <- ft |
 | ADD rd, rs, rt | 000010 | rd | rs | rt | \* | rd <- rs + rt |
 | SUB rd, rs, rt | 000011 | rd | rs | rt | \* | rd <- rs - rt |
 | MUL rd, rs, rt | 000100 | rd | rs | rt | \* | rd <- rs * rt |
@@ -11,28 +11,28 @@
 | ADDI rd, rs, immediate | 001000 | rd | rs || immediate(16) | rd <- rs + immediate |
 | SLLI rd, rs, immediate | 001001 | rd | rs | \* | immediate(5) | rd <- rs << immediate |
 | ORI rd, rs, immediate | 001010 | rd | rs || immediate(16) | rd <- rs OR immediate |
-| FADD rd, rs, rt | 110010 | rd | rs | rt | \* | rd <- rs + rt |
-| FSUB rd, rs, rt | 110011 | rd | rs | rt | \* | rd <- rs - rt |
-| FMUL rd, rs, rt | 110100 | rd | rs | rt | \* | rd <- rs * rt |
-| FDIV rd, rs, rt | 110101 | rd | rs | rt | \* | rd <- rs / rt |
-| FNEG rd, rs | 110110 | rd | rs | \* | \* | rd <- -rs |
-| FABS rd, rs | 110111 | rd | rs | \* | \* | rd <- ABS(rs) |
-| SQRT rd, rs | 111000 | rd | rs | \* | \* | rd <- SQRT(rs) |
-| FLOOR rd, rs | 111001 | rd | rs | \* | \* | rd <- FLOOR(rs) |
-| FTOI rd, rs | 011010 | rd | rs | \* | \* | rd <- FTOI(rs) |
-| ITOF rd, rs | 101010 | rd | rs | \* | \* | rd <- ITOF(rs) |
-| MOVF rd, rs | 111010 | rd | rs | \* | \* | rd <- rs |
+| FADD fd, fs, ft | 110010 | fd | fs | ft | \* | fd <- fs + ft |
+| FSUB fd, fs, ft | 110011 | fd | fs | ft | \* | fd <- fs - ft |
+| FMUL fd, fs, ft | 110100 | fd | fs | ft | \* | fd <- fs * ft |
+| FDIV fd, fs, ft | 110101 | fd | fs | ft | \* | fd <- fs / ft |
+| FNEG fd, fs | 110110 | fd | fs | \* | \* | fd <- -fs |
+| FABS fd, fs | 110111 | fd | fs | \* | \* | fd <- ABS(fs) |
+| SQRT fd, fs | 111000 | fd | fs | \* | \* | fd <- SQRT(fs) |
+| FLOOR fd, fs | 111001 | fd | fs | \* | \* | fd <- FLOOR(fs) |
+| FTOI rd, fs | 011010 | rd | fs | \* | \* | rd <- FTOI(fs) |
+| ITOF fd, rs | 101010 | fd | rs | \* | \* | fd <- ITOF(rs) |
+| MOVF fd, fs | 111010 | fd | fs | \* | \* | fd <- fs |
 | J address | 001011 |||| address(26) | pc <- address << 2 |
 | JAL address | 001100 |||| address(26) | pc <- address << 2; r31 <- pc + 4 |
 | JALR rd, rs | 001101 | rd | rs | \* | \* | pc <- rs; rd <- pc + 4 |
-| SLT rd, rs, rt | 000111 | rd | rs | rt | \* | \* | rd[0] <- rs < rt |
-| SLTF rd, rs, rt | 010010 | rd | rs | rt | \* | \* | rd[0] <- rs < rt |
+| SLT rd, rs, rt | 000111 | rd | rs | rt | \* | rd[0] <- rs < rt |
+| SLTF rd, fs, ft | 010010 | rd | fs | ft | \* | rd[0] <- fs < ft |
 | BNE rs, rt, offset | 101100 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs != rt |
 | BLE rs, rt, offset | 101110 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs <= rt |
-| BEQF rs, rt, offset | 011100 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs == rt |
-| BLTF rs, rt, offset | 011101 | rs | rt || offset(16) | pc <- pc + (offset << 2) if rs < rt |
+| BEQF fs, ft, offset | 011100 | fs | ft || offset(16) | pc <- pc + (offset << 2) if fs == ft |
+| BLTF fs, ft, offset | 011101 | fs | ft || offset(16) | pc <- pc + (offset << 2) if fs < ft |
 | OUTB rs | 001110 | \* | rs | \* | \* | out(byte) <- rs |
-| INF rd | 111111 | rd | \* | \* | \* | rd <- in(word) |
+| INF fd | 111111 | fd | \* | \* | \* | fd <- in(word) |
 | IN rd | 001111 | rd | \* | \* | \* | rd  <- in(word) |
 
 MOV rd, rs = ADD rd, rs, $0
@@ -40,3 +40,5 @@ MOV rd, rs = ADD rd, rs, $0
 NOP = SLLI $0, $0, 0
 
 JR rs = JALR $0, rs
+
+BGE rs, rt, offset = BLE rt, rs, offset
