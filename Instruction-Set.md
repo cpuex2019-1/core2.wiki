@@ -1,9 +1,11 @@
 | Instruction | op(6) | (5) | (5) | (5) | (11)  | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LW rd, offset(rs) | 000001 | rd | base || offset(16) | rd <- M[rs + offset] |
 | SW rt, offset(rs) | 000000 | rt | base || offset(16) | M[rs + offset] <- rt |
-| LF fd, offset(rs) | 100001 | fd | base || offset(16) | fd <- M[rs + offset] |
 | SF ft, offset(rs) | 010000 | ft | base || offset(16) | M[rs + offset] <- ft |
+| LW rd, offset(rs) | 000001 | rd | base || offset(16) | rd <- M[rs + offset] |
+| LF fd, offset(rs) | 100001 | fd | base || offset(16) | fd <- M[rs + offset] |
+| LWR rd, rs, rt | 010001 | rd | rs | rt | \* | rd <- M[rs + rt] |
+| LFR fd, rs, rt | 110001 | fd | rs | rt | \* | fd <- M[rs + rt] |
 | ADD rd, rs, rt | 000010 | rd | rs | rt | \* | rd <- rs + rt |
 | SUB rd, rs, rt | 000011 | rd | rs | rt | \* | rd <- rs - rt |
 | MUL rd, rs, rt | 000100 | rd | rs | rt | \* | rd <- rs * rt |
