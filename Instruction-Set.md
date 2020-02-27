@@ -37,6 +37,8 @@
 | INF fd | 111111 | fd | \* | \* | \* | fd <- in(word) |
 | IN rd | 001111 | rd | \* | \* | \* | rd  <- in(word) |
 
+\* ...... don't care
+
 MOV rd, rs = ADD rd, rs, $0
 
 NOP = SLLI $0, $0, 0
